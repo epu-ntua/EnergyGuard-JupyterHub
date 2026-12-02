@@ -682,11 +682,11 @@ c.DockerSpawner.extra_host_config = {"memswap_limit": SINGLEUSER_MEM_LIMIT}
 c.DockerSpawner.cpu_limit = float(os.environ.get("SINGLEUSER_CPU_LIMIT", "1"))
 
 # ---- Active server limit -------------------------------------------------------
-# At most ACTIVE_SERVER_LIMIT singleuser servers run at the same time (default 12;
+# At most ACTIVE_SERVER_LIMIT singleuser servers run at the same time (default 15;
 # 0 = no limit). One more user trying to start a server gets HTTP 429, which
 # templates/error.html turns into a "busy, try again" page with a Try again button
 # and an automatic retry after a minute. Admins count towards the limit too.
-ACTIVE_SERVER_LIMIT = int(os.environ.get("ACTIVE_SERVER_LIMIT", "12"))
+ACTIVE_SERVER_LIMIT = int(os.environ.get("ACTIVE_SERVER_LIMIT", "15"))
 c.JupyterHub.active_server_limit = ACTIVE_SERVER_LIMIT
 # Custom templates (error.html) live next to this file, in templates/.
 c.JupyterHub.template_paths = [str(Path(os.environ.get(
