@@ -22,6 +22,11 @@ Flow:
 
 The PAT is never logged. mlflow-oidc-auth rotates the user's stored password
 on every mint — so we mint as rarely as possible (once per ~10 months).
+
+``EG_MLFLOW_PERSONAL_TOKEN=0`` turns minting off completely: :func:`ensure_pat`
+then only reports whether MLflow credentials are already in the environment.
+The MeluXina hub sets it, because it provides one MLflow token per team and a
+personal mint there would replace the user's token on the EnergyGuard hub.
 """
 
 from __future__ import annotations
@@ -227,6 +232,13 @@ def ensure_pat() -> bool:
     ``False`` if no usable credentials are available (caller falls back to
     the Bearer monkey patch).
     """
+    if os.environ.get("EG_MLFLOW_PERSONAL_TOKEN", "1") != "1":
+        _debug("Personal token turned off (EG_MLFLOW_PERSONAL_TOKEN); using credentials from the environment.")
+        return bool(
+            os.environ.get("MLFLOW_TRACKING_USERNAME")
+            and os.environ.get("MLFLOW_TRACKING_PASSWORD")
+        )
+
     if not _mlflow_base():
         _info("MLFLOW_TRACKING_URI not set; skipping PAT setup.")
         return False
